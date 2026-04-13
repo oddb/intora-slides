@@ -6,6 +6,7 @@ import { cn } from '../lib/utils';
 
 interface SlideProps {
   slide: SlideData;
+  previewMode?: boolean;
 }
 
 function getIcon(name?: string) {
@@ -66,11 +67,13 @@ function SlideShell({
   children,
   showNotes,
   setShowNotes,
+  previewMode,
 }: {
   slide: SlideData;
   children: React.ReactNode;
   showNotes: boolean;
   setShowNotes: (v: boolean) => void;
+  previewMode?: boolean;
 }) {
   return (
     <motion.div
@@ -99,16 +102,18 @@ function SlideShell({
       <div className="relative z-10 w-full max-w-6xl">{children}</div>
 
       {/* Presenter notes toggle */}
-      <div className="absolute bottom-8 right-8 z-20">
-        <button
-          onClick={() => setShowNotes(!showNotes)}
-          className="p-3 bg-white/15 hover:bg-white/25 backdrop-blur-md rounded-full transition-colors border border-white/25"
-          title="Toggle Presenter Notes"
-          aria-label="Toggle presenter notes"
-        >
-          <Icons.MessageSquare size={22} />
-        </button>
-      </div>
+      {!previewMode && (
+        <div className="absolute bottom-8 right-8 z-20">
+          <button
+            onClick={() => setShowNotes(!showNotes)}
+            className="p-3 bg-white/15 hover:bg-white/25 backdrop-blur-md rounded-full transition-colors border border-white/25"
+            title="Toggle Presenter Notes"
+            aria-label="Toggle presenter notes"
+          >
+            <Icons.MessageSquare size={22} />
+          </button>
+        </div>
+      )}
 
       <AnimatePresence>
         {showNotes && (
@@ -514,7 +519,7 @@ function CtaLayout({ slide }: { slide: SlideData }) {
 
 /* ---------- Router ---------- */
 
-export default function Slide({ slide }: SlideProps) {
+export default function Slide({ slide, previewMode }: SlideProps) {
   const [showNotes, setShowNotes] = useState(false);
 
   const body = (() => {
@@ -535,7 +540,12 @@ export default function Slide({ slide }: SlideProps) {
   })();
 
   return (
-    <SlideShell slide={slide} showNotes={showNotes} setShowNotes={setShowNotes}>
+    <SlideShell
+      slide={slide}
+      showNotes={showNotes}
+      setShowNotes={setShowNotes}
+      previewMode={previewMode}
+    >
       {body}
     </SlideShell>
   );

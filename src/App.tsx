@@ -11,12 +11,22 @@ function slideFromHash(): number {
   return 0;
 }
 
+/**
+ * ?preview=1 hides all navigation chrome so the canvas can be captured
+ * cleanly (used for producing the OG/Twitter social preview image).
+ */
+function isPreviewMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).get('preview') === '1';
+}
+
 export default function App() {
   const [currentSlide, setCurrentSlide] = useState(() =>
     typeof window !== 'undefined' ? slideFromHash() : 0,
   );
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
+  const previewMode = isPreviewMode();
 
   // Sync hash <-> currentSlide for shareable / testable URLs (#1, #2, ...).
   useEffect(() => {
@@ -75,10 +85,15 @@ export default function App() {
     <div className="relative w-full h-screen bg-slate-950 overflow-hidden font-sans selection:bg-white/30">
       <div className="relative w-full h-full">
         <AnimatePresence mode="wait">
-          <Slide key={currentSlide} slide={SLIDES[currentSlide]} />
+          <Slide
+            key={currentSlide}
+            slide={SLIDES[currentSlide]}
+            previewMode={previewMode}
+          />
         </AnimatePresence>
       </div>
 
+      {previewMode ? null : <>
       {/* Bottom navigation */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-6 z-40">
         <button
@@ -160,6 +175,7 @@ export default function App() {
           </span>
         </div>
       </div>
+      </>}
     </div>
   );
 }
