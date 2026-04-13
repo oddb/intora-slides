@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/*
+ * Intora brand palette, extracted from Intora_Teaser.pptx:
+ *   primary:       #028090 (teal)
+ *   accent:        #02C39A (mint green)
+ *   deep:          #0F2B3C (deep navy)
+ *   ink:           #1A2B3A (slate-navy)
+ *   muted:         #5A7A8A (slate-blue)
+ *   mist:          #E8F8F5, #F7FAFA (light mint)
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-brand-50:  #E8F8F5;
+  --color-brand-100: #D1F0E8;
+  --color-brand-200: #9BE3D1;
+  --color-brand-300: #4FD4B5;
+  --color-brand-400: #02C39A;
+  --color-brand-500: #028090;
+  --color-brand-600: #016D7A;
+  --color-brand-700: #025560;
+  --color-brand-800: #013F48;
+  --color-brand-900: #0F2B3C;
+  --color-brand-950: #081822;
+
+  --color-ink:    #1A2B3A;
+  --color-muted:  #5A7A8A;
+  --color-mist:   #F7FAFA;
+}
+
+@layer base {
+  body {
+    @apply antialiased text-slate-900 bg-slate-50;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-intora {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(2, 195, 154, 0.20) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(2, 128, 144, 0.35) 0%, transparent 45%),
+      linear-gradient(135deg, #081822 0%, #0F2B3C 50%, #025560 100%);
+  }
+  .bg-intora-light {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(2, 195, 154, 0.22) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(2, 128, 144, 0.25) 0%, transparent 50%),
+      linear-gradient(135deg, #016D7A 0%, #028090 60%, #02C39A 100%);
+  }
+  .bg-intora-ink {
+    background: linear-gradient(160deg, #0F2B3C 0%, #081822 100%);
+  }
+  .bg-intora-split {
+    background: linear-gradient(135deg, #025560 0%, #0F2B3C 60%, #081822 100%);
+  }
+}
