@@ -13,6 +13,52 @@ function getIcon(name?: string) {
   return (Icons as any)[name] || Icons.Sparkles;
 }
 
+/**
+ * Lingu brand lockup.
+ * Rendered in place of "lingu.no" / "Les mer på lingu.no" footer strings.
+ * Asset lives at `public/lingu-logo-white.svg` so Vite copies it verbatim
+ * into the build output (works under any `base` path).
+ */
+function LinguLogo({ className }: { className?: string }) {
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}lingu-logo-white.svg`}
+      alt="Lingu"
+      className={cn('h-7 md:h-8 w-auto opacity-90', className)}
+    />
+  );
+}
+
+/**
+ * Render a slide's footer. Any footer containing "lingu.no" becomes the
+ * Lingu logo; everything before " lingu.no" is kept as a text prefix
+ * (e.g. "Les mer på ").
+ */
+function SlideFooter({ text }: { text?: string }) {
+  if (!text) return null;
+
+  const linguMatch = /^(.*?)\s*lingu\.no\s*$/i.exec(text);
+  if (linguMatch) {
+    const prefix = linguMatch[1].trim();
+    return (
+      <div className="flex items-center justify-center gap-3 text-white/70">
+        {prefix && (
+          <span className="text-xs md:text-sm font-bold tracking-[0.3em] uppercase">
+            {prefix}
+          </span>
+        )}
+        <LinguLogo />
+      </div>
+    );
+  }
+
+  return (
+    <p className="text-xs md:text-sm font-bold tracking-[0.4em] uppercase text-white/50">
+      {text}
+    </p>
+  );
+}
+
 /* ---------- Shared scaffolding ---------- */
 
 function SlideShell({
@@ -122,9 +168,9 @@ function TitleLayout({ slide }: { slide: SlideData }) {
         </p>
       )}
       {slide.footer && (
-        <p className="mt-4 text-sm font-bold tracking-[0.4em] uppercase text-white/50">
-          {slide.footer}
-        </p>
+        <div className="mt-4">
+          <SlideFooter text={slide.footer} />
+        </div>
       )}
     </motion.div>
   );
@@ -393,11 +439,7 @@ function HeroStatsLayout({ slide }: { slide: SlideData }) {
         </motion.p>
       )}
 
-      {slide.footer && (
-        <p className="text-xs md:text-sm font-bold tracking-[0.35em] uppercase text-white/50">
-          {slide.footer}
-        </p>
-      )}
+      {slide.footer && <SlideFooter text={slide.footer} />}
     </div>
   );
 }
@@ -465,11 +507,7 @@ function CtaLayout({ slide }: { slide: SlideData }) {
         </motion.div>
       )}
 
-      {slide.footer && (
-        <p className="text-xs md:text-sm font-bold tracking-[0.4em] uppercase text-white/50">
-          {slide.footer}
-        </p>
-      )}
+      {slide.footer && <SlideFooter text={slide.footer} />}
     </div>
   );
 }
